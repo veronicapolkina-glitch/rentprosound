@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENT PRO SOUND — Professional Sound Equipment Rental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f0e8;--bg-alt:#ede8de;--surface:#e2dbd0;
+  --text:#1a1208;--muted:rgba(26,18,8,.52);--muted2:rgba(26,18,8,.3);
+  --border:rgba(26,18,8,.1);--border-hover:rgba(26,18,8,.45);
+  --accent:#C8902A;--accent-dim:rgba(200,144,42,.12);
+  --dk:#0f0c08;--dk-off:#181410;--dk-text:#f5f0e8;
+  --dk-muted:rgba(245,240,232,.5);--dk-muted2:rgba(245,240,232,.25);
+  --dk-border:rgba(245,240,232,.1);
+  --display:'Bebas Neue',sans-serif;--body:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --ease:cubic-bezier(.25,.46,.45,.94);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cursor{width:6px;height:6px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease-out),height .3s var(--ease-out),opacity .3s}
+body.cursor-hover .cursor{width:0;height:0;opacity:0}
+body.cursor-hover .cursor-ring{width:52px;height:52px}
+
+/* PROGRESS */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:200;width:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3rem;background:rgba(245,240,232,.0);backdrop-filter:blur(0px);transition:all .4s var(--ease)}
+nav.scrolled{background:rgba(245,240,232,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 3rem}
+nav.on-dark{color:var(--dk-text)}
+nav.on-dark .nav-logo{color:var(--dk-text)}
+nav.on-dark .nav-links a{color:rgba(245,240,232,.6)}
+nav.on-dark .nav-links a:hover{color:var(--dk-text)}
+nav.on-dark .nav-cta{border-color:var(--accent);background:var(--accent);color:var(--dk)}
+nav.scrolled.on-dark{background:rgba(245,240,232,.96);border-bottom:1px solid var(--border)}
+nav.scrolled.on-dark .nav-logo,.scrolled.on-dark .nav-links a{color:var(--text)}
+.nav-logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.12em;color:var(--text);text-decoration:none;transition:color .3s}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s var(--ease-out)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--accent);background:var(--accent);color:var(--dk);padding:.5rem 1.4rem;text-decoration:none;transition:opacity .2s;font-weight:700}
+.nav-cta:hover{opacity:.82}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:0 3rem 4rem;position:relative;overflow:hidden}
+.hero-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1576514129883-2f1d47a65da6?fm=jpg&q=85&w=3000&auto=format&fit=crop');background-size:cover;background-position:center;z-index:0}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.55) 0%,rgba(15,12,8,.3) 40%,rgba(15,12,8,.85) 100%)}
+.hero-grid-overlay{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(245,240,232,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,232,.03) 1px,transparent 1px);background-size:80px 80px}
+.hero-content{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1rem;position:relative;z-index:2}
+.hero-tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;overflow:hidden}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--accent);flex-shrink:0}
+.reveal-wrap{overflow:hidden;display:block}
+.hero h1{font-family:var(--display);font-size:clamp(5.5rem,16vw,15rem);line-height:.85;letter-spacing:.01em;color:var(--dk-text)}
+.hero h1 em{font-style:normal;display:block;color:var(--accent)}
+.reveal-line{display:block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.reveal-line.visible{transform:translateY(0)}
+.reveal-line:nth-child(2){transition-delay:.08s}
+.hero-sub{display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:2;flex-wrap:wrap;gap:2rem;margin-top:2.5rem}
+.hero-desc{max-width:36ch;color:rgba(245,240,232,.75);font-size:.95rem;font-weight:300;line-height:1.75;opacity:0;transform:translateY(20px);transition:opacity .8s .6s,transform .8s .6s var(--ease-out)}
+.hero-desc.visible{opacity:1;transform:translateY(0)}
+.hero-stats{display:flex;gap:3.5rem;opacity:0;transition:opacity .8s .75s}
+.hero-stats.visible{opacity:1}
+.stat-num{font-family:var(--display);font-size:3rem;line-height:1;display:block;color:var(--dk-text)}
+.stat-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.4);display:block;margin-top:.2rem}
+.hero-scroll{position:absolute;right:3rem;bottom:4rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;writing-mode:vertical-rl}
+.hero-scroll span{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,232,.35)}
+.hero-scroll-line{width:1px;height:3.5rem;background:linear-gradient(to bottom,rgba(245,240,232,.35),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.7)}}
+
+/* MARQUEE */
+.marquee-bar{border-top:1px solid var(--dk-border);border-bottom:1px solid var(--dk-border);padding:.8rem 0;overflow:hidden;background:var(--dk)}
+.marquee-track{display:flex;gap:2.5rem;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-item{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-muted2);flex-shrink:0}
+.marquee-dot{color:var(--accent);margin:0 .4rem;opacity:.7}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION COMMONS */
+.section-label{font-family:var(--mono);font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.section-label::before{content:'';width:1.5rem;height:1px;background:var(--accent);flex-shrink:0}
+.section-title{font-family:var(--display);font-size:clamp(3.5rem,8vw,7rem);line-height:.9;letter-spacing:.01em;color:var(--text)}
+.dk .section-title,.dk .section-label{color:var(--dk-text)}
+.dk .section-label{color:var(--accent)}
+.dk .section-label::before{background:var(--accent)}
+
+/* SERVICES */
+.services{padding:7rem 3rem;background:var(--bg)}
+.services-list{margin-top:5rem;border-top:1px solid var(--border)}
+.service-item{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:2rem;padding:2.2rem 0;border-bottom:1px solid var(--border);position:relative;transition:padding-left .4s var(--ease-out);cursor:default}
+.service-item:hover{padding-left:1rem}
+.service-item::after{content:'';position:absolute;left:0;bottom:-1px;width:0;height:1px;background:var(--accent);transition:width .5s var(--ease-out)}
+.service-item:hover::after{width:100%}
+.service-num{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;color:var(--muted2)}
+.service-body{display:flex;flex-direction:column;gap:.4rem}
+.service-name{font-family:var(--display);font-size:2.2rem;letter-spacing:.04em;line-height:1;color:var(--text)}
+.service-desc{font-size:.85rem;color:var(--muted);line-height:1.6;font-weight:300;max-width:52ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease-out),opacity .4s,margin .3s}
+.service-item:hover .service-desc{max-height:6rem;opacity:1;margin-top:.4rem}
+.service-arrow{font-family:var(--mono);font-size:.75rem;color:var(--muted2);transition:color .3s,transform .4s var(--ease-out)}
+.service-item:hover .service-arrow{color:var(--accent);transform:translateX(6px)}
+
+/* GEAR */
+.catalog{padding:7rem 3rem;background:var(--bg-alt)}
+.catalog-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-btn{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:none;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.gear-card{position:relative;overflow:hidden;background:var(--dk);aspect-ratio:3/4;cursor:none}
+.gear-card-img{position:absolute;inset:0;overflow:hidden}
+.gear-card-img img{width:100%;height:100%;object-fit:contain;padding:.8rem;filter:grayscale(.9) brightness(1) contrast(1.08);transform:scale(1.02);transition:transform .7s var(--ease-out),filter .5s}
+.gear-card:hover .gear-card-img img{transform:scale(1.08);filter:grayscale(0) brightness(1.05) contrast(1)}
+.gear-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,8,.95) 0%,rgba(15,12,8,.25) 55%,transparent 100%)}
+.gear-card-bottom{position:absolute;bottom:0;left:0;right:0;padding:1.8rem;transition:transform .4s var(--ease-out)}
+.gear-card:hover .gear-card-bottom{transform:translateY(-70px)}
+.gear-badge{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:.2rem .6rem;background:rgba(200,144,42,.25);color:var(--accent);display:inline-block;margin-bottom:.8rem;border:1px solid rgba(200,144,42,.3)}
+.gear-brand{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dk-muted2);margin-bottom:.3rem}
+.gear-name{font-family:var(--display);font-size:1.8rem;letter-spacing:.04em;color:var(--dk-text)}
+.gear-price-row{display:flex;align-items:baseline;gap:.4rem;margin-top:.6rem}
+.gear-price{font-family:var(--display);font-size:1.4rem;color:var(--accent)}
+.gear-per{font-family:var(--mono);font-size:.58rem;color:var(--dk-muted2);letter-spacing:.1em}
+.gear-reveal{position:absolute;bottom:0;left:0;right:0;padding:0 1.8rem 1.8rem;opacity:0;transform:translateY(10px);transition:opacity .35s .05s,transform .4s .05s var(--ease-out)}
+.gear-card:hover .gear-reveal{opacity:1;transform:translateY(0)}
+.gear-desc{font-size:.8rem;color:var(--dk-muted);line-height:1.6;font-weight:300;margin-bottom:1rem}
+.gear-inquiry{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(200,144,42,.4);padding-bottom:1px;transition:border-color .2s}
+.gear-inquiry:hover{border-color:var(--accent)}
+.gear-img-text{font-family:var(--display);font-size:2rem;letter-spacing:.08em;color:rgba(245,240,232,.1);text-align:center;line-height:1.2;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+
+/* ABOUT — dark section */
+.about-strip{background:var(--dk);padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-strip h2{font-family:var(--display);font-size:clamp(3rem,6vw,5.5rem);line-height:.9;color:var(--dk-text);letter-spacing:.01em}
+.about-right{display:flex;flex-direction:column;gap:2.5rem}
+.about-strip p{font-size:1rem;color:var(--dk-muted);line-height:1.8;font-weight:300;max-width:44ch}
+.about-stats-row{display:flex;gap:3rem;border-top:1px solid var(--dk-border);padding-top:2rem}
+.about-stat-num{font-family:var(--display);font-size:3.5rem;color:var(--dk-text);line-height:1;display:block}
+.about-stat-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dk-muted2);display:block;margin-top:.3rem}
+.about-cta{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--dk);padding:.9rem 2rem;border:none;cursor:none;text-decoration:none;display:inline-block;align-self:flex-start;font-weight:700;transition:opacity .2s}
+.about-cta:hover{opacity:.82}
+
+/* GALLERY */
+.gallery{padding:6rem 3rem;background:var(--bg)}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:8px;margin-top:3rem}
+.gallery-item{overflow:hidden;position:relative;cursor:none}
+.gallery-item.featured{grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,8,.4) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.gallery-item:hover::after{opacity:1}
+
+/* PRICING */
+.pricing{padding:7rem 3rem;background:var(--bg-alt)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:4rem;background:var(--border)}
+.pricing-card{padding:3rem 2.5rem;background:var(--bg);position:relative;overflow:hidden;transition:background .3s}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+.pricing-card:hover{background:var(--surface)}
+.pricing-card:hover::before{transform:scaleX(1)}
+.pricing-tier{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.pricing-amount{font-family:var(--display);font-size:4.5rem;line-height:1;color:var(--text);margin-bottom:.2rem}
+.pricing-per{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--muted2);margin-bottom:2rem}
+.pricing-desc{font-size:.85rem;color:var(--muted);line-height:1.7;font-weight:300}
+.pricing-note{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--muted2);margin-top:2.5rem}
+
+/* CITIES */
+.cities{padding:5rem 3rem;background:var(--bg);border-top:1px solid var(--border)}
+.cities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border:1px solid var(--border)}
+.city-item{padding:2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s}
+.city-item:hover{background:var(--bg-alt)}
+.city-item:nth-child(3n){border-right:none}
+.city-item:nth-child(7),.city-item:nth-child(8),.city-item:nth-child(9){border-bottom:none}
+.city-name{font-family:var(--display);font-size:1.9rem;letter-spacing:.04em;color:var(--text);line-height:1}
+.city-state{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-top:.3rem}
+.city-hq{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(200,144,42,.25);padding:.2rem .55rem;display:inline-block;margin-top:.5rem}
+.city-coming{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);background:var(--bg-alt);border:1px solid var(--border);padding:.2rem .55rem;display:inline-block;margin-top:.5rem}
+.city-item.dim{opacity:.5}
+.city-item.dim:hover{opacity:.75}
+
+/* PROCESS */
+.process{padding:7rem 3rem;background:var(--bg-alt)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border-top:1px solid var(--border)}
+.process-step{padding:3rem 2rem 3rem 0;border-right:1px solid var(--border)}
+.process-step:last-child{border-right:none;padding-right:0}
+.step-num{font-family:var(--display);font-size:6rem;line-height:1;color:rgba(26,18,8,.06);display:block;margin-bottom:1.5rem;transition:color .4s}
+.process-step:hover .step-num{color:rgba(200,144,42,.2)}
+.step-title{font-family:var(--display);font-size:1.6rem;letter-spacing:.04em;color:var(--text);margin-bottom:.8rem}
+.step-desc{font-size:.8rem;color:var(--muted);line-height:1.65;font-weight:300}
+.step-arrow{position:absolute;right:-1rem;top:3rem;width:2rem;height:1px;background:var(--border)}
+
+/* TESTIMONIALS */
+.testimonials{padding:7rem 3rem;background:var(--bg)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:4rem}
+.t-stars{color:var(--accent);letter-spacing:.1em;font-size:.75rem;margin-bottom:1.5rem}
+.t-text{font-size:.95rem;line-height:1.8;color:var(--muted);font-weight:300;font-style:italic;margin-bottom:2rem}
+.t-author{display:flex;align-items:center;gap:.9rem;border-top:1px solid var(--border);padding-top:1.2rem}
+.t-avatar{width:2.4rem;height:2.4rem;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.62rem;color:var(--accent);flex-shrink:0}
+.t-name{font-size:.82rem;font-weight:500;color:var(--text);display:block}
+.t-role{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--muted2);display:block;margin-top:.15rem}
+
+/* CONTACT */
+.contact{padding:7rem 3rem;background:var(--bg-alt)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:6rem;margin-top:4rem;align-items:start}
+.contact-h3{font-family:var(--display);font-size:2.6rem;letter-spacing:.04em;color:var(--text);margin-bottom:1.2rem;line-height:.95}
+.contact-p{font-size:.9rem;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:2.5rem}
+.contact-detail{display:flex;flex-direction:column;gap:1.2rem}
+.detail-item{display:flex;flex-direction:column;gap:.15rem}
+.detail-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.detail-value{font-size:.9rem;color:var(--text);font-weight:300}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.9rem 1rem;background:#fff;border:1px solid var(--border);color:var(--text);font-family:var(--body);font-size:.88rem;font-weight:300;outline:none;transition:border-color .2s;appearance:none;cursor:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:7rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--dk);padding:1.1rem 2.5rem;border:none;cursor:none;font-weight:700;width:100%;margin-top:.5rem;transition:opacity .2s}
+.form-submit:hover{opacity:.85}
+
+/* CTA — dark */
+.cta-section{padding:9rem 3rem;text-align:center;background:var(--dk);position:relative;overflow:hidden;border-top:1px solid var(--dk-border)}
+.cta-section h2{font-family:var(--display);font-size:clamp(4.5rem,12vw,11rem);line-height:.88;letter-spacing:.01em;color:var(--dk-text);margin-bottom:2rem}
+.cta-section h2 em{font-style:normal;color:var(--accent)}
+.cta-section p{font-size:1rem;color:var(--dk-muted);font-weight:300;max-width:44ch;margin:0 auto 3rem;line-height:1.75}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--dk);padding:1.1rem 2.8rem;border:none;cursor:none;font-weight:700;text-decoration:none;transition:opacity .2s;display:inline-block}
+.btn-primary:hover{opacity:.85}
+.btn-outline{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--dk-text);padding:1.1rem 2.8rem;border:1px solid var(--dk-border);cursor:none;text-decoration:none;transition:border-color .2s,background .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--dk-text);background:rgba(245,240,232,.06)}
+
+/* FOOTER — dark */
+footer{background:var(--dk-off);padding:4rem 3rem 2rem;border-top:1px solid var(--dk-border)}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;padding-bottom:4rem;border-bottom:1px solid var(--dk-border)}
+.footer-brand h3{font-family:var(--display);font-size:1.8rem;letter-spacing:.1em;color:var(--dk-text);margin-bottom:1rem}
+.footer-brand h3 span{color:var(--accent)}
+.footer-brand p{font-size:.83rem;color:var(--dk-muted);font-weight:300;line-height:1.7;max-width:30ch;margin-bottom:1.5rem}
+.footer-contact-item{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;color:var(--dk-muted2);display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;text-decoration:none;transition:color .2s}
+.footer-contact-item:hover{color:var(--dk-text)}
+.footer-col h4{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-muted2);margin-bottom:1.5rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul a{font-size:.85rem;color:var(--dk-muted);text-decoration:none;font-weight:300;transition:color .2s}
+.footer-col ul a:hover{color:var(--dk-text)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--dk-muted2)}
+.footer-social{display:flex;gap:1.2rem}
+.footer-social a{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-muted2);text-decoration:none;transition:color .2s}
+.footer-social a:hover{color:var(--dk-text)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.18s}.reveal-d3{transition-delay:.26s}
+.reveal-clip{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease-out)}
+.reveal-clip.visible{clip-path:inset(0 0 0% 0)}
+
+/* HAMBURGER */
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:8px;z-index:200}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--dk-text);transition:transform .3s var(--ease-out),opacity .2s,background .3s}
+nav.scrolled .nav-hamburger span{background:var(--text)}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--dk);z-index:150;flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;opacity:0;transition:opacity .3s var(--ease-out)}
+.mobile-menu.open{display:flex;opacity:1}
+.mobile-menu a{font-family:var(--display);font-size:3.5rem;letter-spacing:.06em;color:var(--dk-text);text-decoration:none;transition:color .2s}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-menu-cta{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--dk);padding:.9rem 2.5rem;text-decoration:none;margin-top:1rem;font-weight:700}
+
+/* TABLET — 768px */
+@media(max-width:960px){
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .hero{padding:0 1.5rem 3rem}
+  .hero-scroll{display:none}
+  .hero h1{font-size:clamp(3.8rem,13vw,7rem)}
+  .hero-sub{flex-direction:column;gap:1.5rem;margin-top:1.5rem}
+  .hero-stats{gap:2rem}
+  .stat-num{font-size:2.2rem}
+  .services,.catalog,.pricing,.process,.testimonials,.contact,.cities,.gallery{padding:4rem 1.5rem}
+  .about-strip{grid-template-columns:1fr;gap:2rem;padding:3.5rem 1.5rem}
+  .services-list .service-item{grid-template-columns:44px 1fr auto;gap:1rem;padding:1.5rem 0}
+  .service-name{font-size:1.6rem}
+  .service-desc{display:none}
+  .gear-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .gear-card{aspect-ratio:1/1}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .gallery-item.featured{grid-row:span 1}
+  .pricing-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
+  .process-step{padding:2rem 1.5rem 2rem 0}
+  .step-num{font-size:4rem}
+  .testimonials-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .cta-section{padding:5rem 1.5rem}
+  .cities-grid{grid-template-columns:1fr 1fr}
+  .section-title{font-size:clamp(2.8rem,8vw,5rem)}
+  .nav-hamburger span{background:var(--dk-text)}
+  nav.scrolled .nav-hamburger span,.on-dark ~ * .nav-hamburger span{background:var(--dk-text)}
+}
+
+/* PHONE — 480px */
+@media(max-width:480px){
+  nav{padding:.9rem 1rem}
+  .nav-logo{font-size:1.2rem}
+  .hero{padding:0 1rem 2.5rem}
+  .hero h1{font-size:clamp(3rem,15vw,5rem)}
+  .hero-desc{font-size:.85rem;max-width:100%}
+  .hero-stats{gap:1.5rem}
+  .stat-num{font-size:2rem}
+  .stat-label{font-size:.55rem}
+  .services,.catalog,.pricing,.process,.testimonials,.contact,.cities,.gallery{padding:3rem 1rem}
+  .about-strip{padding:3rem 1rem}
+  .service-name{font-size:1.4rem}
+  .gear-grid{grid-template-columns:1fr;gap:.8rem}
+  .gear-card{aspect-ratio:4/3}
+  .gear-name{font-size:1.5rem}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:220px 180px 180px 180px 180px}
+  .gallery-item.featured{grid-row:span 1}
+  .pricing-card{padding:2rem 1.5rem}
+  .pricing-amount{font-size:3.5rem}
+  .process-steps{grid-template-columns:1fr}
+  .process-step{padding:1.8rem 0;border-right:none;border-bottom:1px solid var(--border)}
+  .step-arrow{display:none}
+  .cities-grid{grid-template-columns:1fr}
+  .city-item:nth-child(3n){border-right:none}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .cta-section{padding:4rem 1rem}
+  .cta-section h2{font-size:clamp(3rem,14vw,5rem)}
+  .about-stat-num{font-size:2.5rem}
+  .about-stats-row{gap:1.5rem;flex-wrap:wrap}
+  .form-group input,.form-group select,.form-group textarea{font-size:16px}
+  .mobile-menu a{font-size:2.8rem}
+  .section-title{font-size:clamp(2.4rem,10vw,4rem)}
+  a,button{min-height:44px;display:inline-flex;align-items:center}
+  .service-item{min-height:44px}
+}
+
+/* reduce motion */
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal-clip,.reveal-line{transition:none;opacity:1;transform:none;clip-path:none}
+  .hero-desc,.hero-stats{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  .hero-scroll-line{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="progress-bar" id="progress"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-nav-link">Services</a>
+  <a href="#catalog" class="mobile-nav-link">Gear</a>
+  <a href="#process" class="mobile-nav-link">Process</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+  <a href="#contact" class="mobile-menu-cta">Get a Quote</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav" class="on-dark">
+  <a href="#" class="nav-logo">RENT PRO SOUND</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="gear.html">Gear & Systems</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-photo"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag reveal-clip">Professional Sound &amp; Stage Production</div>
+    <h1>
+      <span class="reveal-wrap"><span class="reveal-line">PRO SOUND</span></span>
+      <span class="reveal-wrap"><em><span class="reveal-line" style="transition-delay:.1s">DELIVERED.</span></em></span>
+    </h1>
+  </div>
+  <div class="hero-sub">
+    <p class="hero-desc">Turn-key audio, lighting, and stage production for concerts, festivals, weddings, corporate events, and touring productions. We design, deliver, set up, and support — nationwide.</p>
+    <div class="hero-stats">
+      <div><span class="stat-num" data-count="15" data-suffix="+">0</span><span class="stat-label">Years in business</span></div>
+      <div><span class="stat-num" data-count="350" data-suffix="+">0</span><span class="stat-label">Stages built</span></div>
+      <div><span class="stat-num" data-count="500" data-suffix="+">0</span><span class="stat-label">Events powered</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Line Arrays<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Subwoofers<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Digital Mixing Consoles<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Stage Design<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">L-Acoustics<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">d&amp;b Audiotechnik<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Shure<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Yamaha<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DiGiCo<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">JBL<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">QSC<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Martin Lighting<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">GLP<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Line Arrays<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Subwoofers<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Digital Mixing Consoles<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Stage Design<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">L-Acoustics<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">d&amp;b Audiotechnik<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Shure<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Yamaha<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DiGiCo<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">JBL<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">QSC<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Martin Lighting<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">GLP<span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label reveal">What we do</div>
+  <div class="section-title reveal reveal-d1">FULL-SERVICE<br>AUDIO &amp; PRODUCTION</div>
+  <div class="services-list">
+    <div class="service-item reveal"><div class="service-num">01</div><div class="service-body"><div class="service-name">PA Systems</div><div class="service-desc">From intimate weddings and private parties to 20,000-seat arenas. Compact portable PA kits from $295/day up to full-scale line array systems — matched to your venue and budget.</div></div><div class="service-arrow">→</div></div>
+    <div class="service-item reveal reveal-d1"><div class="service-num">02</div><div class="service-body"><div class="service-name">FOH &amp; Monitor Mixing</div><div class="service-desc">Industry-standard digital consoles from DiGiCo, Avid, and Yamaha — small 4-channel mixers for meetings to 32+ channel professional boards for concerts and tours.</div></div><div class="service-arrow">→</div></div>
+    <div class="service-item reveal reveal-d2"><div class="service-num">03</div><div class="service-body"><div class="service-name">Delivery &amp; Install</div><div class="service-desc">White-glove delivery, rigging, and full system setup by our in-house crew. We serve LA, Miami, New York, Chicago, SF, Las Vegas, Atlanta, Houston, Phoenix and surrounding areas.</div></div><div class="service-arrow">→</div></div>
+    <div class="service-item reveal reveal-d1"><div class="service-num">04</div><div class="service-body"><div class="service-name">Stage &amp; Lighting Design</div><div class="service-desc">Creative stage design, intelligent lighting direction, and full production management. From boutique events to large-scale international festivals.</div></div><div class="service-arrow">→</div></div>
+    <div class="service-item reveal reveal-d2"><div class="service-num">05</div><div class="service-body"><div class="service-name">Project Management</div><div class="service-desc">End-to-end production management, acoustic analysis, graphic design, and 24/7 on-site support. Same-day swap-outs and backup inventory on standby at all hours.</div></div><div class="service-arrow">→</div></div>
+  </div>
+</section>
+
+<!-- GEAR -->
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <div><div class="section-label reveal">Our Inventory</div><div class="section-title reveal reveal-d1">FEATURED<br>GEAR</div></div>
+    <div class="filter-row reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">PA Systems</button>
+      <button class="filter-btn">Consoles</button>
+      <button class="filter-btn">Wireless</button>
+      <button class="filter-btn">Lighting</button>
+    </div>
+  </div>
+  <div class="gear-grid">
+    <div class="gear-card reveal"><div class="gear-card-img"><img src="https://www.l-acoustics.com/wp-content/uploads/2021/03/3DR_8xK2K2-BUMP_01.png" alt="L-Acoustics K2" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Most Popular</div><div class="gear-brand">L-Acoustics</div><div class="gear-name">K2 Line Array</div></div><div class="gear-reveal"><p class="gear-desc">The touring standard. 12" coaxial + 6x 6.5" midrange. 160° H × 10° V waveguide. Used on the world's biggest stages.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d1"><div class="gear-card-img"><img src="https://www.dbaudio.com/assets/products/_processed_/b/9/csm_dbaudio-v8-loudspeaker-front_f3c74b0588.png" alt="d&b V8" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Festival Grade</div><div class="gear-brand">d&amp;b Audiotechnik</div><div class="gear-name">V-Series</div></div><div class="gear-reveal"><p class="gear-desc">The V8 and V12 offer class-leading SPL in a compact footprint. Perfect for outdoor festivals and high-headroom club environments.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d2"><div class="gear-card-img"><img src="https://www.showtechnix.com/site/Images/SD12_1.jpg" alt="DiGiCo SD12 Console" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Top Seller</div><div class="gear-brand">DiGiCo</div><div class="gear-name">SD12 Console</div></div><div class="gear-reveal"><p class="gear-desc">96-channel Stealth Digital Processing, 36 flex busses, and the most intuitive workflow on the market. Riders love it.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal"><div class="gear-card-img"><img src="https://usa.yamaha.com/files/rivage-pm7-index_5849efc874e257cdc4fad75a05c6fd7a.jpg" alt="Yamaha RIVAGE PM7" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Versatile</div><div class="gear-brand">Yamaha</div><div class="gear-name">RIVAGE PM7</div></div><div class="gear-reveal"><p class="gear-desc">High-density 144-channel capacity with premium Rupert Neve Designs transformers. Exceptional clarity for orchestral and theatrical productions.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d1"><div class="gear-card-img"><img src="https://products.shureweb.eu/shure_product_db/product_main_images/files/e06/d5d/f2-/setcard/abaede228e5ae5aa9bb22cd44fda51bf.jpeg" alt="Shure Axient Digital" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Rider Friendly</div><div class="gear-brand">Shure</div><div class="gear-name">Axient Digital AD</div></div><div class="gear-reveal"><p class="gear-desc">Interference detector, quadversity diversity, and ShowLink remote monitoring. The most resilient wireless system for live performance.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d2"><div class="gear-card-img"><img src="https://adn.harmanpro.com/product_attachments/product_attachments/11032_1728923346/01._JBL_PRX900_Series_PRX908_right_x_large.webp" alt="JBL PRX908" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Best for Weddings</div><div class="gear-brand">JBL</div><div class="gear-name">PRX900 Series</div></div><div class="gear-reveal"><p class="gear-desc">Self-powered, app-controlled PA perfect for weddings, private parties, and corporate receptions. From $295/day for a full kit.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal"><div class="gear-card-img"><img src="https://www.bhphotovideo.com/images/images500x500/qsc_k12_2_k_2_series_1492390206_1329322.jpg" alt="QSC K12.2 PA Speaker" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">Corporate Standard</div><div class="gear-brand">QSC</div><div class="gear-name">K12.2 PA Speaker</div></div><div class="gear-reveal"><p class="gear-desc">The workhorse of corporate events, conferences, and house of worship. 2000W, configurations for 200 to 2,000 attendees.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d1"><div class="gear-card-img"><img src="https://cdn.prod.website-files.com/6477d76d74c85d877d02287a/6966a3e3c3cd5f303e7a76c4_MARTIN_MAC_VIPER_XIP_MAC_VIPER_Performance_ProductPhoto_x_large.webp" alt="Martin MAC Viper XIP" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">New Inventory</div><div class="gear-brand">Martin</div><div class="gear-name">MAC Viper XIP</div></div><div class="gear-reveal"><p class="gear-desc">Versatile outdoor-rated moving head with advanced color mixing, high-speed zoom, and 25% additional output with gobos.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+    <div class="gear-card reveal reveal-d2"><div class="gear-card-img"><img src="https://cdn.prod.website-files.com/6477d76d74c85d877d02287a/6605db95221198e79ac161c1_JDC2Teaser-ezgif.com-optimize%20(1).gif" alt="GLP JDC2 Hybrid Strobe" loading="lazy"></div><div class="gear-card-overlay"></div><div class="gear-card-bottom"><div class="gear-badge">New Inventory</div><div class="gear-brand">GLP</div><div class="gear-name">JDC2 IP Hybrid Strobe</div></div><div class="gear-reveal"><p class="gear-desc">Individually controllable pixel matrix for breathtaking digital effects. Real-time manipulations — no media server required.</p><a href="#contact" class="gear-inquiry">Inquire →</a></div></div>
+  </div>
+</section>
+
+<!-- ABOUT — dark -->
+<div class="about-strip">
+  <h2 class="reveal">SOUND IS EVERYTHING. WE MAKE SURE YOU HAVE THE BEST.</h2>
+  <div class="about-right">
+    <p class="reveal">Innovators in creative stage design and audio production — with an eye for excellence and a passion for delivering immersive experiences. From large-scale international festivals to boutique local events, our team of designers and industry experts are committed to exceeding expectations every single time.</p>
+    <div class="about-stats-row reveal reveal-d1">
+      <div><span class="about-stat-num" data-count="15" data-suffix="+">0</span><span class="about-stat-label">Years in business</span></div>
+      <div><span class="about-stat-num" data-count="350" data-suffix="+">0</span><span class="about-stat-label">Stages built</span></div>
+      <div><span class="about-stat-num" data-count="1000" data-suffix="+">0</span><span class="about-stat-label">Lighting fixtures</span></div>
+    </div>
+    <a href="#contact" class="about-cta reveal reveal-d2">Work With Us</a>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-label reveal">Past events</div>
+  <div class="section-title reveal reveal-d1">IT'S ALL<br>HAPPENING</div>
+  <div class="gallery-grid">
+    <div class="gallery-item featured reveal"><img src="https://images.unsplash.com/photo-1563841930606-67e2bce48b78?fm=jpg&q=80&w=2000&auto=format&fit=crop" alt="Concert crowd and stage"></div>
+    <div class="gallery-item reveal reveal-d1"><img src="https://images.unsplash.com/photo-1583795484071-3c453e3a7c71?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Concert night"></div>
+    <div class="gallery-item reveal reveal-d2"><img src="https://images.unsplash.com/photo-1567942712661-82b9b407abbf?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Crowd hands raised"></div>
+    <div class="gallery-item reveal reveal-d1"><img src="https://images.unsplash.com/photo-1617339859516-998a15d4ba42?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Band performing night"></div>
+    <div class="gallery-item reveal reveal-d2"><img src="https://images.unsplash.com/photo-1613210434051-4b00d62d03fb?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Concert nighttime"></div>
+  </div>
+</section>
+
+
+<!-- CITIES -->
+<section class="cities">
+  <div class="section-label reveal">Based in California</div>
+  <div class="section-title reveal reveal-d1">HEADQUARTERED<br>IN LA.</div>
+  <div class="cities-grid">
+    <div class="city-item reveal"><div class="city-name">Los Angeles</div><div class="city-state">California</div><span class="city-hq">Headquarters</span></div>
+    <div class="city-item dim reveal reveal-d1"><div class="city-name">Miami</div><div class="city-state">Florida</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal reveal-d2"><div class="city-name">New York</div><div class="city-state">New York</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal"><div class="city-name">Chicago</div><div class="city-state">Illinois</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal reveal-d1"><div class="city-name">San Francisco</div><div class="city-state">California</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal reveal-d2"><div class="city-name">Las Vegas</div><div class="city-state">Nevada</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal"><div class="city-name">Atlanta</div><div class="city-state">Georgia</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal reveal-d1"><div class="city-name">Houston</div><div class="city-state">Texas</div><span class="city-coming">Coming Soon</span></div>
+    <div class="city-item dim reveal reveal-d2"><div class="city-name">Phoenix</div><div class="city-state">Arizona</div><span class="city-coming">Coming Soon</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label reveal">Simple from start to finish</div>
+  <div class="section-title reveal reveal-d1">HOW IT<br>WORKS</div>
+  <div class="process-steps">
+    <div class="process-step reveal" style="position:relative"><span class="step-num">01</span><div class="step-title">Tell Us About Your Event</div><p class="step-desc">Date, venue, capacity, and your technical rider. Book at least 5 business days ahead. The more detail you share, the faster we can build your quote.</p><div class="step-arrow"></div></div>
+    <div class="process-step reveal reveal-d1" style="position:relative"><span class="step-num">02</span><div class="step-title">We Design Your System</div><p class="step-desc">Our engineers spec the exact rig for your room — coverage, sightlines, SPL requirements, and rider compliance.</p><div class="step-arrow"></div></div>
+    <div class="process-step reveal reveal-d2" style="position:relative"><span class="step-num">03</span><div class="step-title">Delivery &amp; Setup</div><p class="step-desc">Our crew handles load-in, rigging, cabling, and full system check. We don't leave until everything passes line check.</p><div class="step-arrow"></div></div>
+    <div class="process-step reveal reveal-d3"><span class="step-num">04</span><div class="step-title">Show Day Support</div><p class="step-desc">On-site tech support throughout your event. After the show, we handle strike, load-out, and equipment return.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal">Client feedback</div>
+  <div class="section-title reveal reveal-d1">WHAT THEY<br>SAY</div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal"><div class="t-stars">★★★★★</div><p class="t-text">"They spec'd a d&amp;b V-Series rig for our outdoor festival and it sounded absolutely massive. The engineers on-site were professional, fast, and knew the gear inside and out. Our sound director was blown away."</p><div class="t-author"><div class="t-avatar">JM</div><div><span class="t-name">James Moreau</span><span class="t-role">Production Manager — Horizon Festival</span></div></div></div>
+    <div class="testimonial-card reveal reveal-d1"><div class="t-stars">★★★★★</div><p class="t-text">"Last-minute tour date added and Resonance had a full K2 system delivered to our venue 36 hours later. That kind of turnaround and inventory depth is rare. They're our go-to now for all West Coast dates."</p><div class="t-author"><div class="t-avatar">SK</div><div><span class="t-name">Sara Kim</span><span class="t-role">Tour Manager — Indie circuit</span></div></div></div>
+    <div class="testimonial-card reveal reveal-d2"><div class="t-stars">★★★★★</div><p class="t-text">"We've worked with a lot of rental houses. Resonance is on another level when it comes to RF coordination. Clean spectrum, zero dropouts across 48 channels over a 3-day conference. Faultless."</p><div class="t-author"><div class="t-avatar">PT</div><div><span class="t-name">Phil Torres</span><span class="t-role">A/V Director — Summit Events Group</span></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label reveal">Book your date</div>
+  <div class="section-title reveal reveal-d1">GET A<br>QUOTE</div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-h3">Let's talk about your event.</div>
+      <p class="contact-p">Fill out the form and we'll get back to you within 4 business hours with an initial quote and system recommendation.</p>
+      <div class="contact-detail">
+        <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value">(720) 556-9803</span></div>
+        <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">info@rentprosound.com</span></div>
+        <div class="detail-item"><span class="detail-label">Warehouse &amp; Showroom</span><span class="detail-value">802 E 61st St, Los Angeles, CA 90001</span></div>
+        <div class="detail-item"><span class="detail-label">Hours</span><span class="detail-value">Mon–Fri 8am–7pm · Sat 9am–5pm · 24/7 emergency line</span></div>
+      </div>
+    </div>
+    <div class="reveal reveal-d1">
+      <div class="form-row"><div class="form-group"><label>First Name</label><input type="text" placeholder="Alex"></div><div class="form-group"><label>Last Name</label><input type="text" placeholder="Rivera"></div></div>
+      <div class="form-row"><div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div><div class="form-group"><label>Phone</label><input type="tel" placeholder="(555) 000-0000"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Type</label><select><option value="">Select type…</option><option>Concert / Live Music</option><option>Festival</option><option>Corporate Event</option><option>Wedding / Private Party</option><option>Theater / Performance</option><option>Tour / Multi-date</option><option>Other</option></select></div>
+        <div class="form-group"><label>Venue Capacity</label><select><option value="">Select range…</option><option>Under 200</option><option>200 – 500</option><option>500 – 2,000</option><option>2,000 – 10,000</option><option>10,000+</option></select></div>
+      </div>
+      <div class="form-row"><div class="form-group"><label>Event Date</label><input type="date"></div><div class="form-group"><label>Venue / City</label><input type="text" placeholder="The Wiltern, Los Angeles"></div></div>
+      <div class="form-group"><label>Additional Details / Rider Notes</label><textarea placeholder="Tell us about your technical rider, stage plot, or any specific gear requests…"></textarea></div>
+      <button class="form-submit" id="formSubmit">Submit Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="reveal">READY TO<br><em>MAKE NOISE?</em></h2>
+  <p class="reveal reveal-d1">From a single speaker to a full touring production, our team is ready to make your show sound extraordinary.</p>
+  <div class="cta-buttons reveal reveal-d2">
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <a href="gear.html" class="btn-outline">Browse Inventory</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>RENT PRO <span>SOUND</span></h3>
+      <p>Professional sound equipment rental for concerts, festivals, weddings, tours, corporate events, and private parties. 9 offices nationwide.</p>
+      <a href="tel:7205569803" class="footer-contact-item">📞 (720) 556-9803</a>
+      <a href="mailto:info@rentprosound.com" class="footer-contact-item">✉ info@rentprosound.com</a>
+      <a href="#" class="footer-contact-item">📍 802 E 61st St, Los Angeles CA 90001</a>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">PA Systems</a></li><li><a href="#services">FOH &amp; Monitor Consoles</a></li><li><a href="#services">Stage &amp; Lighting Design</a></li><li><a href="#services">Delivery &amp; Install</a></li><li><a href="#services">Project Management</a></li></ul></div>
+    <div class="footer-col"><h4>Inventory</h4><ul><li><a href="#catalog">L-Acoustics</a></li><li><a href="#catalog">d&amp;b Audiotechnik</a></li><li><a href="#catalog">JBL &amp; QSC</a></li><li><a href="#catalog">DiGiCo Consoles</a></li><li><a href="#catalog">Shure / Sennheiser</a></li><li><a href="#catalog">Martin &amp; GLP Lighting</a></li></ul></div>
+    <div class="footer-col"><h4>Locations</h4><ul><li><a href="#contact">Los Angeles, CA — HQ</a></li><li style="color:var(--dk-muted2);font-size:.8rem;font-weight:300">Miami · Coming Soon</li><li style="color:var(--dk-muted2);font-size:.8rem;font-weight:300">New York · Coming Soon</li><li style="color:var(--dk-muted2);font-size:.8rem;font-weight:300">Chicago · Coming Soon</li><li style="color:var(--dk-muted2);font-size:.8rem;font-weight:300">SF · Vegas · Atlanta · More</li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rent PRO Sound LLC. All rights reserved.</p>
+    <div class="footer-social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+// Hamburger menu
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu');
+hamburger?.addEventListener('click',()=>{
+  const open=hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+});
+document.querySelectorAll('.mobile-nav-link,.mobile-menu-cta').forEach(a=>a.addEventListener('click',()=>{
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow='';
+}));
+
+// Disable cursor on touch
+const isTouch=window.matchMedia('(pointer:coarse)').matches;
+const cursor=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(!isTouch){document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});}
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.gear-card,.service-item,.city-item,.gallery-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+});
+
+const progress=document.getElementById('progress'),nav=document.getElementById('nav');
+const heroH=()=>document.querySelector('.hero').offsetHeight;
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(s/h*100)+'%';
+  nav.classList.toggle('scrolled',s>60);
+  nav.classList.toggle('on-dark',s<heroH()-100);
+});
+nav.classList.add('on-dark');
+
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-clip,.hero-tag,.hero-desc,.hero-stats').forEach(el=>obs.observe(el));
+setTimeout(()=>{
+  document.querySelectorAll('.reveal-line').forEach(el=>el.classList.add('visible'));
+  document.querySelector('.hero-tag')?.classList.add('visible');
+  document.querySelector('.hero-desc')?.classList.add('visible');
+  document.querySelector('.hero-stats')?.classList.add('visible');
+},200);
+
+function countUp(el){
+  const target=parseInt(el.dataset.count),suffix=el.dataset.suffix||'',dur=1800,step=target/(dur/16);
+  let cur=0;
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=(target>=1000?Math.round(cur/100)*100:Math.round(cur))+suffix;if(cur>=target)clearInterval(t)},16);
+}
+const cObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){countUp(x.target);cObs.unobserve(x.target)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}));
+document.getElementById('formSubmit')?.addEventListener('click',function(){
+  this.textContent='Request Sent ✓';this.style.opacity='.6';
+  setTimeout(()=>{this.textContent='Submit Request →';this.style.opacity='';},4000);
+});
+</script>
+</body>
+</html>
